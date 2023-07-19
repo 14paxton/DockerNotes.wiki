@@ -1,3 +1,18 @@
+# cli build
+```shell
+docker build --platform linux/arm64  .
+```
+
+## all platforms
+```shell
+docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t username/demo:latest --push .
+```
+
+# add to from
+```shell
+FROM --platform=linux/x86_64 $REGISTRY_HOST/guardian/base-images/node16-builder:1.0.0 as builder
+```
+
 # Add this snipped to your ~/.zshrc and ~/.bashrc. It allows you not to repeat the flag anytime you perform a docker run command:
 
 > useful only for Mac OS Silicon M1, 
